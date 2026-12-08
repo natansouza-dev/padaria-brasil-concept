@@ -85,7 +85,7 @@ p { margin: 0 0 1rem; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
   padding: .9em 1.4em; border-radius: 999px; border: 2px solid transparent;
-  font: 700 .98rem/1 var(--body); text-decoration: none; cursor: pointer; transition: transform .15s ease, background .15s ease;
+  font: 700 .98rem/1 var(--body); text-align: center; white-space: nowrap; text-decoration: none; cursor: pointer; transition: transform .15s ease, background .15s ease;
 }
 .btn:hover { transform: translateY(-2px); }
 .btn--sm { padding: .7em 1.1em; font-size: .9rem; }
@@ -444,8 +444,9 @@ p { margin: 0 0 1rem; }
   /* Phones */
   .strip__tail { display: none; }
   .nav .btn--sm { display: none; }
-  .hero__cta { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
-  .hero__cta .btn { padding-inline: .6rem; }
+  /* Stack hero buttons so long PT labels never wrap */
+  .hero__cta { display: grid; grid-template-columns: 1fr; gap: .7rem; }
+  .hero__cta .btn { width: 100%; padding-block: 1.05em; }
   /* Swipe rows instead of long stacks */
   .classics, .explore__grid { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 80%; gap: .9rem; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--pad-x)); padding: .2rem var(--pad-x) 1rem; scroll-padding-inline: var(--pad-x); scrollbar-width: none; }
   .classics::-webkit-scrollbar, .explore__grid::-webkit-scrollbar { display: none; }
