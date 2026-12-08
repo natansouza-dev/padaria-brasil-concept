@@ -161,6 +161,7 @@ p { margin: 0 0 1rem; }
 .classic__say span { font-weight: 500; color: var(--muted); margin-right: .2rem; }
 .classic__body p:last-child { margin: 0; color: var(--text); font-size: .97rem; }
 .classic .tag { position: absolute; top: .9rem; right: .9rem; }
+.classic__art { position: absolute; top: .9rem; left: .9rem; padding: .25rem .6rem; border-radius: 999px; background: rgba(247, 244, 232, .9); color: var(--muted); font-size: .72rem; font-weight: 600; }
 .classic--noimg { background: var(--ink); }
 .classic--noimg .classic__body { padding-top: 3.6rem; flex: 1; display: flex; flex-direction: column; justify-content: end; }
 .classic--noimg h3 { color: var(--butter); font-size: 2.4rem; }
@@ -401,22 +402,33 @@ p { margin: 0 0 1rem; }
   .market__card--gift { grid-column: 1 / -1; }
   /* Mobile menu: a button opens a full-height panel under the header */
   .nav { gap: .8rem; }
-  .nav__order { margin-left: auto; }
+  .nav__order { margin-left: auto; order: 2; }
+  .nav__toggle { order: 3; }
+  .brand { margin-right: auto; }
   .nav__toggle { display: grid; place-items: center; width: 46px; height: 46px; flex: none; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; cursor: pointer; }
   .nav__bars { display: grid; gap: 5px; }
   .nav__bars span { display: block; width: 22px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform .25s ease, opacity .2s ease; }
   .nav.is-open .nav__bars span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
   .nav.is-open .nav__bars span:nth-child(2) { opacity: 0; }
   .nav.is-open .nav__bars span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-  .nav__links { display: none; position: absolute; top: 100%; left: 0; right: 0; height: calc(100dvh - 100%); overflow-y: auto; flex-direction: column; gap: 0; padding: .6rem var(--pad-x) 2rem; background: var(--paper); border-top: 1px solid var(--line); }
+  .nav__links { display: none; position: absolute; top: 100%; left: 0; right: 0; height: calc(100dvh - var(--nav-bottom, 110px)); overflow-y: auto; overscroll-behavior: contain; flex-direction: column; gap: 0; padding: .6rem var(--pad-x) 2rem; background: var(--paper); border-top: 1px solid var(--line); }
   .nav.is-open .nav__links { display: flex; animation: navIn .22s ease; }
-  .nav__links a:not(.btn) { font: 600 1.7rem/1.1 var(--display); padding: 1rem 0 1rem .9rem; border-bottom: 1px solid var(--line); border-left: 4px solid transparent; }
-  .nav__links a[aria-current="page"] { border-left-color: var(--butter); border-bottom-color: var(--line); }
+  .nav__links > a { font: 600 1.7rem/1.1 var(--display); padding: 1rem 0 1rem .9rem; border-bottom: 1px solid var(--line); border-left: 4px solid transparent; }
+  .nav__links > a[aria-current="page"] { border-left-color: var(--butter); border-bottom-color: var(--line); }
   .nav__extra { display: flex; flex-direction: column; gap: .7rem; margin-top: 1.5rem; }
   .nav__extra .btn { width: 100%; padding: 1rem 1.4em; font: 700 1rem/1 var(--body); border-width: 2px; border-left-width: 2px; }
   .nav__extra .btn--line { border: 2px solid var(--ink); }
-  .nav__extra p { margin: .4rem 0 0; color: var(--muted); font-size: .9rem; text-align: center; }
+  .nav__more { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .4rem; }
+  .nav__more a { flex: 1 1 auto; padding: .7rem .9rem; border-radius: 999px; background: var(--paper-2); color: var(--ink); text-decoration: none; font-weight: 600; font-size: .9rem; text-align: center; }
+  .nav__info { list-style: none; margin: .8rem 0 0; padding: 1rem 0 0; border-top: 1px solid var(--line); display: grid; gap: .7rem; }
+  .nav__info li { display: grid; grid-template-columns: 20px 1fr; gap: .6rem; align-items: start; color: var(--muted); font-size: .92rem; line-height: 1.4; }
+  .nav__info svg { width: 18px; height: 18px; color: var(--ink-2); margin-top: .1rem; }
+  .nav__info a { color: var(--text); }
+  .nav__social { display: flex; gap: .7rem; list-style: none; margin: .6rem 0 0; padding: 0; }
+  .nav__social a { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--ink); color: var(--paper); }
+  .nav__social svg { width: 20px; height: 20px; }
   html.nav-locked { overflow: hidden; }
+  html.nav-locked .quickbar { display: none; }
   @keyframes navIn { from { opacity: 0; transform: translateY(-8px); } }
   .hero { grid-template-columns: 1fr; }
   .hero__photo { order: -1; }
