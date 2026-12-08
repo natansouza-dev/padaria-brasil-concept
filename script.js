@@ -259,7 +259,13 @@
   }
   function renderCakes() {
     grid.replaceChildren();
-    CAKES.filter(([, cat]) => activeFilter === 'all' || cat === activeFilter).forEach(([file, , alt, w, h]) => {
+    const visible = CAKES.filter(([, cat]) => activeFilter === 'all' || cat === activeFilter);
+    // Fewer columns when a filter returns few cakes, so the gallery stays centered.
+    // 5-6 cakes use 3 columns: with 4, column balancing can leave the last one empty.
+    const count = visible.length;
+    const cols = count <= 4 ? Math.max(1, count) : count <= 6 ? 3 : 4;
+    grid.style.setProperty('--n', String(cols));
+    visible.forEach(([file, , alt, w, h]) => {
       const b = el('button', { type: 'button', class: 'cake', 'data-full': `img/${file}.webp`, 'data-alt': alt, 'aria-label': `View larger: ${alt}` });
       b.append(el('img', { src: `img/${file}.webp`, alt, loading: 'lazy', width: String(w), height: String(h) }));
       grid.append(b);
