@@ -354,7 +354,7 @@
     grid.replaceChildren();
     const visible = CAKES.filter(([, cat]) => activeFilter === 'all' || cat === activeFilter);
     // Fewer columns when a filter returns few cakes, so the gallery stays centered.
-    // 5-6 cakes use 3 columns: with 4, column balancing can leave the last one empty.
+    // 5-6 cakes use 3 columns so rows stay full and balanced.
     const count = visible.length;
     const cols = count <= 4 ? Math.max(1, count) : count <= 6 ? 3 : 4;
     grid.style.setProperty('--n', String(cols));
