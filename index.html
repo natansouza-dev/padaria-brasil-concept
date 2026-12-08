@@ -174,19 +174,51 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="footer__brand">
-      <img class="footer__logo" src="img/logo-sm.webp" alt="Padaria Brasil seal: tradition and quality since 1997" width="173" height="180" loading="lazy">
-      <p class="brand__name">Padaria Brasil</p>
-      <p data-pt="Padaria brasileira em Framingham desde 1997.">Brazilian bakery in Framingham since 1997.</p>
+  <footer class="ft">
+    <div class="ft__crest" aria-hidden="true"><span class="wheat wheat--l"></span><img src="img/logo-sm.webp" alt="" width="173" height="180" loading="lazy"><span class="wheat wheat--r"></span></div>
+    <div class="ft__grid">
+      <div class="ft__brand">
+        <p class="ft__name">Padaria Brasil</p>
+        <p class="ft__motto" data-pt="Tradição e qualidade desde 1997">Tradition and quality since 1997</p>
+        <p class="ft__about" data-pt="A primeira padaria brasileira da MetroWest. Pão quentinho às 5 da manhã, pizza até tarde e bolos para toda ocasião.">The MetroWest’s first Brazilian bakery. Warm bread at 5 AM, pizza until late and cakes for every occasion.</p>
+        <ul class="ft__social" aria-label="Social media">
+          <li><a href="https://www.instagram.com/padariabrasilbakeryepizzeria/" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg></a></li>
+          <li><a href="https://www.facebook.com/PadariaBrasilBakeryePizzeria" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21h3z"/></svg></a></li>
+          <li><a href="https://www.yelp.com/biz/padaria-brasil-framingham" rel="noopener" aria-label="Yelp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.7l-5.4 2.9 1.1-6.1-4.5-4.3 6.1-.8z"/></svg></a></li>
+        </ul>
+      </div>
+      <nav class="ft__col" aria-labelledby="ft-explore">
+        <h2 id="ft-explore" data-pt="Explore">Explore</h2>
+        <ul>
+          <li><a href="./" data-pt="Início">Home</a></li>
+          <li><a href="menu.html" data-pt="Cardápio">Menu</a></li>
+          <li><a href="cakes.html" data-pt="Bolos sob encomenda">Custom cakes</a></li>
+          <li><a href="catering.html" data-pt="Festas e Natal">Catering &amp; holidays</a></li>
+          <li><a href="about.html" data-pt="Nossa história">Our story</a></li>
+          <li><a href="visit.html" data-pt="Horário e endereço">Hours &amp; location</a></li>
+        </ul>
+      </nav>
+      <div class="ft__col">
+        <h2 data-pt="Visite">Visit us</h2>
+        <ul class="ft__info">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></svg><a href="https://www.google.com/maps/search/?api=1&amp;query=165+Concord+Street+Framingham+MA+01702" rel="noopener">165 Concord Street<br>Framingham, MA 01702</a></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><a href="tel:+15088728698">(508) 872-8698</a></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><span data-pt="Todo dia, desde as 5h">Every day from 5 AM</span><br><small data-pt="Até 22h (seg a qui) e 23h (sex a dom)">Until 10 PM Mon–Thu, 11 PM Fri–Sun</small></span></li>
+        </ul>
+      </div>
+      <div class="ft__col ft__actions">
+        <h2 data-pt="Peça agora">Order now</h2>
+        <a class="btn btn--red" href="https://order.padariabrasil.com/" rel="noopener" data-pt="Pedir online">Order online</a>
+        <a class="ft__link" href="https://docs.google.com/forms/d/e/1FAIpQLSfq3gi6jGiwE9k_DH7YGt0OfJ1w1us5cjoGzkxJ5t_zVJKWUQ/viewform" rel="noopener" data-pt="Encomendar um bolo">Request a custom cake</a>
+        <a class="ft__link" href="https://catering.plento.io/restaurant/padaria-brasil" rel="noopener" data-pt="Agendar pedido de festa">Schedule a catering order</a>
+        <a class="ft__link" href="https://docs.google.com/forms/d/e/1FAIpQLSc1QRtnkfPTyzk7zcCJo4GdUNWQP_vnuH1HVTcNG8Z4HjWbkQ/viewform" rel="noopener" data-pt="Trabalhe conosco">Work with us</a>
+      </div>
     </div>
-    <nav class="footer__links" aria-label="Links">
-      <a href="https://www.instagram.com/padariabrasilbakeryepizzeria/" rel="noopener">Instagram</a>
-      <a href="https://www.facebook.com/PadariaBrasilBakeryePizzeria" rel="noopener">Facebook</a>
-      <a href="https://www.yelp.com/biz/padaria-brasil-framingham" rel="noopener">Yelp</a>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSc1QRtnkfPTyzk7zcCJo4GdUNWQP_vnuH1HVTcNG8Z4HjWbkQ/viewform" rel="noopener" data-pt="Trabalhe conosco">Work with us</a>
-    </nav>
-    <p class="footer__small">© <span data-year></span> Padaria Brasil · 165 Concord Street, Framingham, MA · <a href="tel:+15088728698">(508) 872-8698</a><br><span data-pt="Conceito de redesign por Natan Souza.">Concept redesign by Natan Souza.</span></p>
+    <div class="ft__bar">
+      <p>© <span data-year></span> Padaria Brasil · <span data-pt="Todos os direitos reservados.">All rights reserved.</span></p>
+      <p data-pt="Conceito de redesign por Natan Souza.">Concept redesign by Natan Souza.</p>
+      <a class="ft__top" href="#main"><span data-pt="Voltar ao topo">Back to top</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
   </footer>
 
   <nav class="quickbar" aria-label="Quick actions">
