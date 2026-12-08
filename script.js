@@ -19,7 +19,7 @@
   /* ---------- Data ---------- */
   const CLASSICS = [
     { pt: 'Pão de queijo', say: 'pown jee KAY-zhoo', en: { en: 'Cheese bread. Crisp outside, chewy inside, naturally gluten-free tapioca dough.', pt: 'Crocante por fora, puxa-puxa por dentro. Massa de polvilho.' }, price: '3 for $1.25', img: 'img/breakfast.webp', alt: 'Pão de queijo, a fried-egg sandwich on cheese bread, cornmeal cake and orange juice' },
-    { pt: 'Coxinha', say: 'koh-SHEEN-yah', en: { en: 'Shredded chicken in a soft dough, shaped like a drumstick, breaded and fried.', pt: 'Frango desfiado na massa, em formato de coxa, empanado e frito.' }, price: '$4.45', img: 'img/coxinha.webp', alt: 'A golden breaded coxinha on a wooden board' },
+    { pt: 'Coxinha', say: 'koh-SHEEN-yah', en: { en: 'Shredded chicken in a soft dough, shaped like a drumstick, breaded and fried.', pt: 'Frango desfiado na massa, em formato de coxa, empanado e frito.' }, price: '$4.45', img: 'img/coxinha.webp', art: 'stock', alt: 'A golden breaded coxinha on a wooden board' },
     { pt: 'X-Burger', say: 'SHEES-burger', en: { en: 'In Brazil the letter X sounds like “cheese”. So X-Burger is a cheeseburger, and X-Tudo has everything.', pt: 'O X vem de “cheese”. X-Burger é o hambúrguer com queijo; X-Tudo vem com tudo.' }, price: 'from $14.42', img: 'img/x-burger.webp', alt: 'A Brazilian burger topped with shoestring potatoes, corn and lettuce, with fries' },
     { pt: 'Pizza de frango com catupiry', say: 'kah-too-pee-REE', en: { en: 'Brazil’s favorite pizza: shredded chicken and catupiry, a soft, creamy Brazilian cheese.', pt: 'A pizza preferida do Brasil: frango desfiado com catupiry.' }, price: '$19.10', img: 'img/pizza-frango-catupiry.webp', alt: 'A chicken and catupiry pizza coming out of the box' },
     { pt: 'Açaí', say: 'ah-sah-EE', en: { en: 'Frozen açaí berry blended thick, topped with banana, strawberry, granola and peanuts.', pt: 'Açaí batido e cremoso, com banana, morango, granola e amendoim.' }, price: '$17.50', img: 'img/acai.webp', alt: 'An açaí bowl with banana, strawberries, granola and peanuts' },
@@ -260,8 +260,9 @@
     CLASSICS.forEach((c) => {
       const card = el('article', { class: `classic${c.img ? '' : ' classic--noimg'}` });
       if (c.img) card.append(el('img', { src: c.img, alt: c.alt, loading: 'lazy', width: '600', height: '600' }));
-      // Optional badge for drawn placeholders (set art: true on an entry).
-      if (c.art) card.append(el('span', { class: 'classic__art' }, lang === 'pt' ? 'ilustração' : 'illustration'));
+      // Optional badge for images that are not the bakery's own: art: true (drawn placeholder) or art: 'stock' (stock photo).
+      const ART = { true: { en: 'illustration', pt: 'ilustração' }, stock: { en: 'stock photo', pt: 'foto ilustrativa' } };
+      if (c.art) card.append(el('span', { class: 'classic__art' }, ART[c.art][lang === 'pt' ? 'pt' : 'en']));
       const body = el('div', { class: 'classic__body' });
       const say = el('p', { class: 'classic__say' });
       say.append(el('span', {}, lang === 'pt' ? 'fala-se' : 'say it'), document.createTextNode(` ${c.say}`));

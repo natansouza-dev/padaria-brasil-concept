@@ -9,7 +9,7 @@
   --kraft: #d9bf94;
   --ink: #145c2b;            /* deep brand green: headings, dark bands */
   --ink-2: #197a33;          /* brand green from the logo */
-  --red: #94600f;            /* dark wheat: accent text and price tags (AA on cream) */
+  --red: #87570c;            /* dark wheat: accent text and price tags (AA on cream and on the darker counter) */
   --brown: #3c2c14;          /* logo brown */
   --butter: #f7a919;         /* logo gold */
   --leaf: #197a33;
@@ -93,7 +93,7 @@ p { margin: 0 0 1rem; }
 .btn--red:hover { background: #ffb933; }
 .btn--ink { background: var(--ink); color: var(--paper); }
 .btn--line { border-color: var(--ink); color: var(--ink); background: transparent; }
-.btn--butter { background: var(--butter); color: var(--ink); }
+.btn--butter { background: var(--butter); color: var(--brown); }
 .btn--paper { background: transparent; color: var(--paper); border-color: var(--paper); }
 
 /* Price tag: the little paper label in a padaria display case */
@@ -332,7 +332,7 @@ p { margin: 0 0 1rem; }
 /* Seasonal teaser on the home page */
 .teaser { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .8rem 1.4rem; padding: 1rem var(--pad-x); background: var(--leaf); color: var(--paper); text-align: center; }
 .teaser p { margin: 0; }
-.teaser b { color: var(--butter); }
+.teaser b { color: #fff; }
 
 /* Home: one door per page */
 .explore { padding: var(--section-y) var(--pad-x); }
