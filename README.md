@@ -6,7 +6,8 @@ Live preview: https://natansouza-dev.github.io/padaria-brasil-concept/
 
 ## Ideas behind it
 
-- **The display case.** The design borrows from a Brazilian padaria counter: paper-bag cream, sign-painter navy and little red price tags.
+- **The bakery's own brand.** Colors come straight from the Padaria Brasil seal: brand green, wheat gold and dark brown on a cream counter. The seal is used in the header, the hero, the footer and as the favicon, and its motto ("Tradition and quality, since 1997") gets its own band on the home page.
+- **The display case.** Little price tags, a scrolling ribbon of what comes out of the oven, and wheat ornaments taken from the seal.
 - **Clarity for every customer.** Each item shows the Portuguese name, the English name, a one-line explanation and the price. The "first time here?" section explains six classics, with how to pronounce them.
 - **Multi-page.** Six pages, each with its own title, description, canonical URL and breadcrumb data, so each can rank for its own search (menu, custom cakes, catering, hours).
 - **Bilingual.** One tap switches the site between English and Portuguese. The choice is remembered across pages.

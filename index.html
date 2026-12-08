@@ -11,8 +11,9 @@
   <meta property="og:description" content="Brazilian bakery in Framingham, MA since 1997. Pão de queijo, coxinha, Brazilian pizza and burgers, açaí and custom cakes. Open daily from 5 AM at 165 Concord Street.">
   <meta property="og:image" content="https://natansouza-dev.github.io/padaria-brasil-concept/img/oven-pizzas.webp">
   <meta property="og:url" content="https://natansouza-dev.github.io/padaria-brasil-concept/">
-  <meta name="theme-color" content="#1b2a4a">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#145c2b">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,6 +51,7 @@
 
   <header class="nav">
     <a class="brand" href="./" aria-label="Padaria Brasil, home">
+      <img class="brand__logo" src="img/logo-sm.webp" alt="" width="173" height="180">
       <span class="brand__name">Padaria Brasil</span>
       <span class="brand__sub" data-pt="desde 1997 · Framingham, MA">since 1997 · Framingham, MA</span>
     </a>
@@ -86,12 +88,14 @@
       </div>
       <figure class="hero__photo">
         <img src="img/oven-pizzas.webp" alt="Brazilian pizzas baking on the stone of Padaria Brasil’s oven" width="1800" height="1036" fetchpriority="high">
-        <figcaption class="senha" aria-hidden="true">
-          <span data-pt="Pegue sua senha">Take a number</span>
-          <b>Nº 1997</b>
-        </figcaption>
+        <img class="seal" src="img/logo.webp" alt="Padaria Brasil seal: tradition and quality since 1997" width="577" height="600">
       </figure>
     </section>
+
+    <!-- RIBBON: what comes out of the oven, scrolling -->
+    <div class="ribbon" aria-label="Some of what we make">
+      <div class="ribbon__track"><ul class="ribbon__run"><li data-pt="Pão de queijo">Pão de queijo</li><li data-pt="Coxinha">Coxinha</li><li data-pt="Pizza brasileira">Brazilian pizza</li><li data-pt="Bolos sob encomenda">Custom cakes</li><li data-pt="Açaí">Açaí</li><li data-pt="Pastel">Pastel</li><li data-pt="X-Burger">X-Burger</li><li data-pt="Brigadeiro">Brigadeiro</li><li data-pt="Pão fresco desde as 5h">Fresh bread from 5 AM</li></ul><ul class="ribbon__run" aria-hidden="true"><li data-pt="Pão de queijo">Pão de queijo</li><li data-pt="Coxinha">Coxinha</li><li data-pt="Pizza brasileira">Brazilian pizza</li><li data-pt="Bolos sob encomenda">Custom cakes</li><li data-pt="Açaí">Açaí</li><li data-pt="Pastel">Pastel</li><li data-pt="X-Burger">X-Burger</li><li data-pt="Brigadeiro">Brigadeiro</li><li data-pt="Pão fresco desde as 5h">Fresh bread from 5 AM</li></ul></div>
+    </div>
 
     <!-- SEASONAL TEASER (remove after the holidays) -->
     <aside class="teaser" aria-label="Christmas and New Year orders">
@@ -106,6 +110,16 @@
         <p data-pt="O nome em português, como se fala e o que é. Sem adivinhar.">The Portuguese name, how to say it, and what it actually is. No guessing.</p>
       </header>
       <div class="classics" data-classics></div>
+    </section>
+
+    <!-- MOTTO from the seal -->
+    <section class="motto" aria-label="Our promise">
+      <span class="wheat wheat--l" aria-hidden="true"></span>
+      <div class="motto__text">
+        <p class="motto__line" data-pt="Tradição e qualidade">Tradition and quality</p>
+        <p class="motto__since" data-pt="desde 1997, na Concord Street">since 1997, on Concord Street</p>
+      </div>
+      <span class="wheat wheat--r" aria-hidden="true"></span>
     </section>
 
     <!-- EXPLORE: one door per page -->
@@ -134,6 +148,23 @@
       </div>
     </section>
 
+    <!-- MOSAIC: fresh from the counter -->
+    <section class="mosaic" aria-labelledby="mosaic-title">
+      <header class="head">
+        <span class="wheat wheat--sm" aria-hidden="true"></span>
+        <p class="eyebrow" data-pt="Direto do balcão">Fresh from the counter</p>
+        <h2 id="mosaic-title" data-pt="Do jeito que se faz no Brasil">The way it’s made in Brazil</h2>
+      </header>
+      <div class="mosaic__grid">
+        <figure class="m1"><img src="img/pizza-frango-catupiry.webp" alt="Chicken and catupiry pizza fresh from the oven" loading="lazy" width="1100" height="1466"><figcaption data-pt="Pizza de frango com catupiry">Chicken &amp; catupiry pizza</figcaption></figure>
+        <figure class="m2"><img src="img/acai.webp" alt="Açaí bowl with banana, strawberry and peanuts" loading="lazy" width="1000" height="1334"><figcaption>Açaí</figcaption></figure>
+        <figure class="m3"><img src="img/pudim.webp" alt="A slice of pudim with caramel sauce" loading="lazy" width="1100" height="771"><figcaption>Pudim</figcaption></figure>
+        <figure class="m4"><img src="img/cake-strawberry-drip.webp" alt="White cake with red drip and fresh strawberries" loading="lazy" width="900" height="900"><figcaption data-pt="Bolos sob encomenda">Custom cakes</figcaption></figure>
+        <figure class="m5"><img src="img/torta-salgada.webp" alt="Torta salgada topped with shoestring potatoes" loading="lazy" width="912" height="684"><figcaption data-pt="Torta salgada para festas">Torta salgada for parties</figcaption></figure>
+      </div>
+      <p class="mosaic__cta"><a class="btn btn--line" href="https://www.instagram.com/padariabrasilbakeryepizzeria/" rel="noopener" data-pt="Siga no Instagram">Follow us on Instagram</a></p>
+    </section>
+
     <!-- VISIT STRIP -->
     <section class="visitstrip" aria-label="Visit">
       <div><b>165 Concord Street</b><span>Framingham, MA 01702</span></div>
@@ -145,6 +176,7 @@
 
   <footer class="footer">
     <div class="footer__brand">
+      <img class="footer__logo" src="img/logo-sm.webp" alt="Padaria Brasil seal: tradition and quality since 1997" width="173" height="180" loading="lazy">
       <p class="brand__name">Padaria Brasil</p>
       <p data-pt="Padaria brasileira em Framingham desde 1997.">Brazilian bakery in Framingham since 1997.</p>
     </div>
