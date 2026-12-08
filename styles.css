@@ -107,6 +107,8 @@ p { margin: 0 0 1rem; }
   transform: rotate(-2deg);
 }
 .tag::before { content: ""; position: absolute; left: 7px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: var(--red); }
+.tag--store { color: var(--muted); border-color: var(--line); border-style: dashed; font-weight: 700; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; }
+.tag--store::before { background: var(--line); }
 
 /* Top strip */
 .strip { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .45rem var(--pad-x); background: var(--brown); color: var(--paper); font-size: .88rem; }
@@ -173,6 +175,7 @@ p { margin: 0 0 1rem; }
   background: #fff; font: 500 1rem var(--body); color: var(--text);
 }
 .tabs { display: flex; gap: .5rem; overflow-x: auto; padding: .3rem 0 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line); scrollbar-width: thin; }
+@media (min-width: 1001px) { .tabs { flex-wrap: wrap; overflow: visible; } }
 .tabs button {
   flex: none; padding: .6rem 1rem; border-radius: 999px; border: 1.5px solid var(--line); background: transparent;
   font: 600 .93rem/1 var(--body); color: var(--ink); cursor: pointer; white-space: nowrap;

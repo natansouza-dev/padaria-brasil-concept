@@ -28,16 +28,32 @@
 
   // name: Portuguese (as said in the shop) · en: English · d: short description · p: price
   const MENU = [
-    { id: 'breakfast', label: { en: 'Breakfast & bread', pt: 'Café da manhã e pães' }, items: [
+    { id: 'breakfast', label: { en: 'Breakfast', pt: 'Café da manhã' }, items: [
       { name: 'Pão francês', en: 'Brazilian French roll (3)', d: { en: 'Crusty outside, soft inside. The everyday bread of Brazil.', pt: 'O pãozinho de todo dia.' }, p: 1.25 },
       { name: 'Pão de queijo', en: 'Cheese bread (3)', d: { en: 'Small, warm and chewy.', pt: 'Pequenos e quentinhos.' }, p: 1.25 },
       { name: 'Pão de queijo grande', en: 'Large cheese bread', d: { en: 'One big one, good for a sandwich.', pt: 'Um grandão, bom para recheio.' }, p: 3.60 },
       { name: 'Misto quente', en: 'Grilled ham & cheese', d: { en: 'Pressed and toasted.', pt: 'Prensado na chapa.' }, p: 4.20 },
       { name: 'Misto com ovo', en: 'Ham, cheese & egg', d: { en: 'The misto with a fried egg.', pt: 'O misto com ovo.' }, p: 5.99 },
       { name: 'Misto completo', en: 'The full misto', d: { en: 'Our loaded breakfast sandwich.', pt: 'O misto caprichado.' }, p: 7.99 },
+      { name: 'Misto quente com mortadela', en: 'Grilled ham, cheese & mortadella', p: null },
+      { name: 'Pão com manteiga', en: 'Buttered French roll', p: null },
+      { name: 'Omelete de queijo', en: 'Cheese omelet (3 eggs)', p: null },
+    ] },
+    { id: 'coffee', label: { en: 'Coffee, shakes & smoothies', pt: 'Café, shakes e vitaminas' }, items: [
       { name: 'Café', en: 'Coffee', d: { en: 'Made with coffee imported from Brazil.', pt: 'Café importado do Brasil.' }, p: 2.89 },
       { name: 'Café gelado', en: 'Iced coffee', p: 4.20 },
       { name: 'Chocolate quente', en: 'Hot chocolate', p: 2.89 },
+      { name: 'Americano', en: 'Hot americano', p: null },
+      { name: 'Cappuccino', en: 'Hot cappuccino', p: null },
+      { name: 'Latte', en: 'Hot latte', p: null },
+      { name: 'Macchiato', en: 'Hot macchiato', p: null },
+      { name: 'Café gelado gourmet', en: 'Gourmet iced coffee', p: null },
+      { name: 'Queimadinha', en: 'Hot caramel milk', p: null },
+      { name: 'Chá', en: 'Hot tea', p: null },
+      { name: 'Shake Bombardeio', en: 'Bombardeio shake (16 oz)', p: null },
+      { name: 'Shake de suco tropical', en: 'Tropical juice shake (16 oz)', p: null },
+      { name: 'Vitamina', en: 'Smoothie cup', p: null },
+      { name: 'Açaí Gone', en: 'Açaí Gone, 200 g or 400 g', p: null },
     ] },
     { id: 'salgados', label: { en: 'Salgados (savory snacks)', pt: 'Salgados' }, note: { en: 'Salgados are Brazilian savory snacks, eaten any time of day.', pt: 'Para qualquer hora do dia.' }, items: [
       { name: 'Coxinha', en: 'Chicken croquette', d: { en: 'Shredded chicken in dough, breaded and fried.', pt: 'Frango desfiado, empanado e frito.' }, p: 4.45 },
@@ -56,6 +72,17 @@
       { name: 'Calzone de frango', en: 'Chicken calzone', p: 5.80 },
       { name: 'Bolinho de mandioca', en: 'Yuca ball', d: { en: 'Made with cassava.', pt: 'Feito com mandioca.' }, p: 4.95 },
       { name: 'Bolinho de bacalhau', en: 'Cod fritter', p: 2.20 },
+      { name: 'Coxinha com catupiry', en: 'Chicken croquette with catupiry', p: null },
+      { name: 'Mini coxinha', en: 'Mini chicken croquettes (3)', p: null },
+      { name: 'Risoles de camarão', en: 'Shrimp rissole', p: null },
+      { name: 'Bolinho de mandioca com carne', en: 'Yuca ball with beef', p: null },
+      { name: 'Empadão de frango com requeijão', en: 'Large chicken pie with cream cheese', p: null },
+      { name: 'Torta de frango', en: 'Chicken pie', p: null },
+      { name: 'Esfirra de salsicha', en: 'Hot dog sfiha', p: null },
+      { name: 'Combo de esfihas', en: 'Sfiha combo: 3, 6 or 12', p: null },
+      { name: 'Pastel assado', en: 'Baked pastel', p: null },
+      { name: 'Mini pastel de queijo', en: 'Mini cheese pastel', p: null },
+      { name: 'Mini bauru', en: 'Mini ham & cheese roll', p: null },
     ] },
     { id: 'pizza', label: { en: 'Pizza', pt: 'Pizza' }, items: [
       { name: 'Frango com catupiry', en: 'Chicken & catupiry', d: { en: 'Shredded chicken with Brazil’s creamy cheese. The house favorite.', pt: 'A favorita da casa.' }, p: 19.10 },
@@ -69,6 +96,14 @@
       { name: 'Vegetariana', en: 'Vegetarian', p: 16.15 },
       { name: 'Muçarela', en: 'Cheese', p: 13.80 },
       { name: 'Meio a meio', en: 'Half & half', d: { en: 'Two flavors on one pizza.', pt: 'Dois sabores numa pizza.' }, p: 16.10 },
+      { name: 'Monte a sua', en: 'Build your own pizza, small or large', p: null },
+      { name: 'Margherita', en: 'Margherita, small or large', p: null },
+      { name: 'Frango Alfredo', en: 'Chicken Alfredo, small or large', p: null },
+      { name: 'Frango com bacon e ranch', en: 'Chicken bacon ranch, small or large', p: null },
+      { name: 'Frango BBQ', en: 'BBQ chicken, small or large', p: null },
+      { name: 'Mojo\'s', en: 'Mojo\'s pizza, small or large', p: null },
+      { name: 'Calabresa ou pepperoni pequena', en: 'Small calabresa or pepperoni (10 in)', p: null },
+      { name: 'Asinhas de frango', en: 'Chicken wings: 6, 8 or 12', p: null },
     ] },
     { id: 'sweet-pizza', label: { en: 'Sweet pizza', pt: 'Pizza doce' }, note: { en: 'Yes, dessert pizza. A Brazilian pizzeria tradition.', pt: 'Tradição de pizzaria brasileira.' }, items: [
       { name: 'Brigadeiro', en: 'Chocolate fudge pizza', d: { en: 'Brazilian chocolate fudge with sprinkles.', pt: 'Com granulado.' }, p: 12.45 },
@@ -88,6 +123,11 @@
       { name: 'X-BBQ', en: 'BBQ cheeseburger', p: 19.80 },
       { name: 'X-Fominha', en: 'The “very hungry” burger', d: { en: 'Fominha means “a little hungry one”. It is our biggest.', pt: 'O maior da casa.' }, p: 21.40 },
       { name: 'Batata frita', en: 'French fries', p: 9.30 },
+      { name: 'Club sandwich', en: 'Club sandwich', p: null },
+      { name: 'Club de frango', en: 'Chicken club sandwich', p: null },
+      { name: 'Sanduíche de atum', en: 'Tuna sandwich', p: null },
+      { name: 'Club de atum', en: 'Tuna club sandwich', p: null },
+      { name: 'Combo 1', en: 'X-Tudo with a free can of Coke', p: null },
     ] },
     { id: 'sweets', label: { en: 'Sweets & açaí', pt: 'Doces e açaí' }, items: [
       { name: 'Açaí na tigela', en: 'Açaí bowl', d: { en: 'Thick açaí with fruit and granola.', pt: 'Com frutas e granola.' }, p: 17.50 },
@@ -98,6 +138,45 @@
       { name: 'Curau', en: 'Sweet corn pudding', p: 4.56 },
       { name: 'Arroz doce', en: 'Rice pudding', p: 4.50 },
       { name: 'Churros', en: 'Churro (each)', p: 0.90 },
+      { name: 'Quindim', en: 'Egg yolk and coconut custard', p: null },
+      { name: 'Cajuzinho', en: 'Peanut and chocolate truffle', p: null },
+      { name: 'Olho de sogra', en: 'Prune and coconut sweet', p: null },
+      { name: 'Moranguinho', en: 'Strawberry truffle', p: null },
+      { name: 'Bolo de pote', en: 'Cake in a cup: brigadeiro, Nutella, prestígio, passion fruit or strawberry', p: null },
+      { name: 'Bolo três leites', en: 'Tres leches cake (slice)', p: null },
+      { name: 'Tiramisù', en: 'Tiramisu (slice)', p: null },
+      { name: 'Pudim inteiro', en: 'Whole flan', p: null },
+      { name: 'Canjica', en: 'Sweet hominy pudding', p: null },
+      { name: 'Pamonha', en: 'Brazilian corn tamale with cheese, sweet or savory', p: null },
+      { name: 'Cone cravejado', en: 'Chocolate cone', p: null },
+    ] },
+    { id: 'bakery', label: { en: 'Cakes & breads to take home', pt: 'Bolos e pães para levar' }, note: { en: 'Whole cakes, sweet breads and roscas from our own oven.', pt: 'Bolos inteiros, pães doces e roscas do nosso forno.' }, items: [
+      { name: 'Bolo de cenoura', en: 'Carrot cake', p: null },
+      { name: 'Bolo de laranja', en: 'Orange cake (whole)', p: null },
+      { name: 'Bolo mesclado', en: 'Marble cake (whole)', p: null },
+      { name: 'Bolo de banana', en: 'Banana cake', p: null },
+      { name: 'Bolo de coco', en: 'Coconut cake', p: null },
+      { name: 'Bolo de churros', en: 'Churros cake (whole)', p: null },
+      { name: 'Bolo formigueiro', en: 'Chocolate sprinkle cake (whole)', p: null },
+      { name: 'Bolo de canela e nozes', en: 'Cinnamon walnut cake', p: null },
+      { name: 'Pão sovado', en: 'Brazilian sweet bread', p: null },
+      { name: 'Pão Romeu e Julieta', en: 'Guava and cheese bread', p: null },
+      { name: 'Pão caracol com creme', en: 'Custard swirl rolls (6)', p: null },
+      { name: 'Pão com creme', en: 'Custard rolls (6)', p: null },
+      { name: 'Pão de cachorro-quente', en: 'Hot dog buns (6)', p: null },
+      { name: 'Rosca rainha', en: 'Queen sweet bread ring', p: null },
+      { name: 'Rosca caseira', en: 'Homemade sweet bread ring', p: null },
+      { name: 'Rosca de açúcar', en: 'Sugar bread ring', p: null },
+      { name: 'Rosca trançada', en: 'Braided bread with custard, or coconut and custard', p: null },
+      { name: 'Rosca gourmet', en: 'Gourmet ring: coconut and custard, or guava', p: null },
+      { name: 'Rosca de queijo', en: 'Cheese rings (bag)', p: null },
+      { name: 'Rosca de amoníaco', en: 'Brazilian crunchy rings (bag)', p: null },
+      { name: 'Biscoito de polvilho grande', en: 'Large tapioca biscuit', p: null },
+      { name: 'Biscoito papa-ovo', en: 'Papa-ovo biscuits', p: null },
+      { name: 'Tareco', en: 'Tareco cookies (box of 5)', p: null },
+      { name: 'Biscoitos amanteigados', en: 'Butter cookies, plain or with chocolate (box)', p: null },
+      { name: 'Biscoito quebra-quebra', en: 'Quebra-quebra cookies (box)', p: null },
+      { name: 'Casadinho de doce de leite', en: 'Doce de leite sandwich cookies (box)', p: null },
     ] },
     { id: 'drinks', label: { en: 'Juices & drinks', pt: 'Sucos e bebidas' }, items: [
       { name: 'Caldo de cana', en: 'Fresh sugar cane juice', d: { en: 'Pressed sugar cane, a Brazilian street favorite.', pt: 'Garapa.' }, p: 9.40 },
@@ -212,7 +291,11 @@
     names.append(el('h4', {}, item.name));
     if (item.en && item.en !== item.name) names.append(el('p', { class: 'item__en' }, item.en));
     if (item.d) names.append(el('p', { class: 'item__d' }, t(item.d)));
-    li.append(names, el('span', { class: 'item__dots', 'aria-hidden': 'true' }), el('span', { class: 'tag' }, money(item.p)));
+    // Items without an online price show "in store" instead of a made-up number.
+    const price = item.p == null
+      ? el('span', { class: 'tag tag--store' }, lang === 'pt' ? 'na loja' : 'in store')
+      : el('span', { class: 'tag' }, money(item.p));
+    li.append(names, el('span', { class: 'item__dots', 'aria-hidden': 'true' }), price);
     return li;
   }
 
@@ -225,7 +308,7 @@
     let shown = 0;
     MENU.forEach((cat) => {
       if (!q && cat.id !== activeCat) return;
-      const items = cat.items.filter((i) => !q || norm(`${i.name} ${i.en} ${i.d ? i.d.en : ''} ${cat.label.en}`).includes(nq));
+      const items = cat.items.filter((i) => !q || norm(`${i.name} ${i.en} ${i.d ? i.d.en : ''}`).includes(nq));
       if (!items.length) return;
       const group = el('section', { class: 'group', 'aria-label': t(cat.label) });
       if (q) group.append(el('h3', { class: 'group__title' }, t(cat.label)));
