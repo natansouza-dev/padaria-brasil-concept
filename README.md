@@ -29,7 +29,7 @@ visit.html     hours, map, parking and contact
                (English copy in the HTML, Portuguese in data-pt attributes)
 styles.css     design system and layout
 script.js      one script for all pages; each block runs only where its elements exist
-img/           the bakery's own photos
+img/           the bakery's own photos (the coxinha is a stock photo, labelled on the card)
 ```
 
 Menu prices come from the bakery's online ordering on Slice (December 2026) and should be confirmed before launch.
