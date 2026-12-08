@@ -5,12 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Padaria Brasil | Brazilian bakery, pizza &amp; custom cakes in Framingham, MA</title>
   <meta name="description" content="Brazilian bakery in Framingham, MA since 1997. Pão de queijo, coxinha, Brazilian pizza and burgers, açaí and custom cakes. Open daily from 5 AM at 165 Concord Street.">
+  <link rel="canonical" href="https://natansouza-dev.github.io/padaria-brasil-concept/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Padaria Brasil | Brazilian bakery, pizza &amp; custom cakes in Framingham, MA">
+  <meta property="og:description" content="Brazilian bakery in Framingham, MA since 1997. Pão de queijo, coxinha, Brazilian pizza and burgers, açaí and custom cakes. Open daily from 5 AM at 165 Concord Street.">
+  <meta property="og:image" content="https://natansouza-dev.github.io/padaria-brasil-concept/img/oven-pizzas.webp">
+  <meta property="og:url" content="https://natansouza-dev.github.io/padaria-brasil-concept/">
   <meta name="theme-color" content="#1b2a4a">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Padaria Brasil, Framingham's Brazilian bakery since 1997">
-  <meta property="og:description" content="Fresh bread from 5 AM, Brazilian pizza until late, and custom cakes for every occasion.">
-  <meta property="og:image" content="img/oven-pizzas.webp">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
@@ -34,7 +37,7 @@
   }
   </script>
 </head>
-<body>
+<body data-page="index">
   <a class="skip" href="#main" data-pt="Pular para o conteúdo">Skip to content</a>
 
   <div class="strip">
@@ -45,23 +48,23 @@
     </div>
   </div>
 
-  <header class="nav" id="top">
-    <a class="brand" href="#top" aria-label="Padaria Brasil, back to top">
+  <header class="nav">
+    <a class="brand" href="./" aria-label="Padaria Brasil, home">
       <span class="brand__name">Padaria Brasil</span>
       <span class="brand__sub" data-pt="desde 1997 · Framingham, MA">since 1997 · Framingham, MA</span>
     </a>
     <nav class="nav__links" aria-label="Main">
-      <a href="#menu" data-pt="Cardápio">Menu</a>
-      <a href="#cakes" data-pt="Bolos">Cakes</a>
-      <a href="#catering" data-pt="Festas">Catering</a>
-      <a href="#story" data-pt="Nossa história">Our story</a>
-      <a href="#visit" data-pt="Visite">Visit</a>
+      <a href="menu.html" data-pt="Cardápio">Menu</a>
+      <a href="cakes.html" data-pt="Bolos">Cakes</a>
+      <a href="catering.html" data-pt="Festas">Catering</a>
+      <a href="about.html" data-pt="Nossa história">Our story</a>
+      <a href="visit.html" data-pt="Visite">Visit</a>
     </nav>
     <a class="btn btn--red btn--sm" href="https://order.padariabrasil.com/" rel="noopener" data-pt="Pedir online">Order online</a>
   </header>
 
   <main id="main">
-    <!-- HERO -->
+<!-- HERO -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__copy">
         <p class="eyebrow" data-pt="A primeira padaria brasileira da MetroWest · desde 1997">The MetroWest’s first Brazilian bakery · since 1997</p>
@@ -72,8 +75,8 @@
         </h1>
         <p class="lead" data-pt="Pão de queijo saindo do forno, coxinha, pizza e hambúrguer do jeito brasileiro, e bolos para toda ocasião. Tudo feito aqui, na Concord Street, desde 1997.">Warm pão de queijo, coxinhas, Brazilian-style pizza and burgers, and cakes for every occasion. Made right here on Concord Street since 1997.</p>
         <div class="hero__cta">
-          <a class="btn btn--ink" href="#menu" data-pt="Ver o cardápio">See the menu</a>
-          <a class="btn btn--line" href="#cakes" data-pt="Encomendar um bolo">Order a cake</a>
+          <a class="btn btn--ink" href="menu.html" data-pt="Ver o cardápio">See the menu</a>
+          <a class="btn btn--line" href="cakes.html" data-pt="Encomendar um bolo">Order a cake</a>
         </div>
         <ul class="facts">
           <li><b data-pt="Todo dia">Every day</b><span data-pt="5h às 22h / 23h">5 AM to 10 or 11 PM</span></li>
@@ -90,7 +93,12 @@
       </figure>
     </section>
 
-    <!-- FIRST TIME -->
+    <!-- SEASONAL TEASER (remove after the holidays) -->
+    <aside class="teaser" aria-label="Christmas and New Year orders">
+      <p><b data-pt="Natal e Ano Novo:">Christmas &amp; New Year:</b> <span data-pt="peru, lombo, pavês e panetones para encomendar.">roasts, pavês and panettone, ready to order.</span></p>
+      <a class="btn btn--butter btn--sm" href="catering.html#holidays" data-pt="Ver a ceia">See the holiday table</a>
+    </aside>
+<!-- FIRST TIME -->
     <section class="first" aria-labelledby="first-title">
       <header class="head">
         <p class="eyebrow" data-pt="Primeira vez?">First time here?</p>
@@ -100,196 +108,38 @@
       <div class="classics" data-classics></div>
     </section>
 
-    <!-- CHRISTMAS & NEW YEAR (seasonal: remove after the holidays) -->
-    <section class="season" id="holidays" aria-labelledby="season-title">
-      <header class="season__head">
-        <p class="eyebrow" data-pt="Natal e Ano Novo">Christmas &amp; New Year</p>
-        <h2 id="season-title" data-pt="A ceia brasileira, pronta para encomendar">The Brazilian holiday table, ready to order</h2>
-        <p data-pt="Carnes assadas, combos para a ceia, sobremesas inteiras e panetones. Encomende online ou ligue para combinar a retirada.">Roasts, holiday combos, whole desserts and panettone. Order online or call us to set up your pickup.</p>
-      </header>
-      <div class="season__cols">
-        <div class="season__card">
-          <h3 data-pt="Assados e combos">Roasts &amp; combos</h3>
-          <ul>
-            <li><span data-pt="Peru assado">Roast turkey</span> <i data-pt="">Peru assado</i></li>
-            <li><span data-pt="Frango desossado assado">Boneless roast chicken</span> <i data-pt="">Frango desossado</i></li>
-            <li><span data-pt="Lombo de porco recheado">Stuffed pork loin</span> <i data-pt="">Lombo recheado</i></li>
-            <li><span data-pt="Carne recheada ao molho madeira">Stuffed beef in Madeira sauce</span> <i data-pt="">Carne ao molho madeira</i></li>
-            <li data-pt="Combos Tradicional, Família, Especial e Celebração">Holiday combos: Tradicional, Família, Especial and Celebração</li>
-          </ul>
-        </div>
-        <div class="season__card">
-          <h3 data-pt="Sobremesas inteiras">Whole desserts</h3>
-          <ul>
-            <li><span data-pt="Pudim inteiro">Pudim</span> <i data-pt="">Brazilian flan</i></li>
-            <li><span data-pt="Pavê de abacaxi, bombom ou pêssego">Pavê: pineapple, bonbon or peach</span> <i data-pt="">Layered trifle</i></li>
-            <li><span data-pt="Brigadeirão inteiro">Brigadeirão</span> <i data-pt="">Baked brigadeiro</i></li>
-            <li><span data-pt="Rocambole inteiro">Rocambole</span> <i data-pt="">Rolled cake</i></li>
-            <li data-pt="Caçarola e cheesecake inteiros">Caçarola and cheesecake</li>
-            <li><span data-pt="Bolo de pote na taça">Bolo de pote</span> <i data-pt="">Cake in a cup</i></li>
-          </ul>
-        </div>
-        <div class="season__card">
-          <h3 data-pt="Panetones Brasil Cacau">Brasil Cacau panettone</h3>
-          <ul>
-            <li data-pt="Frutas cristalizadas ou gotas de chocolate (400 g)">Candied fruit or chocolate chip (400 g)</li>
-            <li data-pt="Banoffee, leite condensado ou limão siciliano (530 g)">Banoffee, condensed milk or lemon (530 g)</li>
-            <li data-pt="Trufado (400 g)">Truffle-filled (400 g)</li>
-            <li data-pt="Pequettone, o mini panetone (120 g)">Pequettone, the mini panettone (120 g)</li>
-          </ul>
-        </div>
-      </div>
-      <div class="order__cta season__cta">
-        <a class="btn btn--butter" href="https://order.padariabrasil.com/" rel="noopener" data-pt="Encomendar a ceia">Order for the holidays</a>
-        <a class="btn btn--paper" href="tel:+15088728698">(508) 872-8698</a>
-      </div>
-    </section>
-
-    <!-- MENU -->
-    <section class="menu" id="menu" aria-labelledby="menu-title">
-      <header class="head head--row">
-        <div>
-          <p class="eyebrow" data-pt="A vitrine">The display case</p>
-          <h2 id="menu-title" data-pt="Cardápio">Menu</h2>
-        </div>
-        <label class="search">
-          <span class="visually-hidden" data-pt="Buscar no cardápio">Search the menu</span>
-          <input type="search" placeholder="Search: coxinha, pizza, açaí…" data-placeholder-pt="Buscar: coxinha, pizza, açaí…" data-search autocomplete="off">
-        </label>
-      </header>
-      <div class="tabs" role="tablist" aria-label="Menu categories" data-tabs></div>
-      <div class="menu__list" data-menu></div>
-      <p class="menu__empty" data-empty hidden data-pt="Nada encontrado. Tente outra palavra ou ligue para nós.">Nothing found. Try another word, or give us a call.</p>
-      <p class="menu__note" data-pt="Preços do pedido online (dezembro de 2026). Na loja os preços podem variar.">Prices from our online ordering (December 2026) and may vary in store.</p>
-    </section>
-
-    <!-- BAKERY CASE & MARKET -->
-    <section class="market" id="market" aria-labelledby="market-title">
+    <!-- EXPLORE: one door per page -->
+    <section class="explore" aria-labelledby="explore-title">
       <header class="head">
-        <p class="eyebrow" data-pt="Além do cardápio">Beyond the menu</p>
-        <h2 id="market-title" data-pt="Vitrine, sorveteria e mercadinho">The bakery case, the freezer and the market</h2>
-        <p data-pt="Tudo o que tem na loja além das refeições. Os preços estão no pedido online.">Everything else in the shop. Prices are in our online ordering.</p>
+        <p class="eyebrow" data-pt="Por onde começar">Where to start</p>
+        <h2 id="explore-title" data-pt="Tudo o que sai da nossa cozinha">Everything that comes out of our kitchen</h2>
       </header>
-      <div class="market__grid">
-        <div class="market__card">
-          <h3 data-pt="Da vitrine">From the bakery case</h3>
-          <ul>
-            <li>Biscoito de polvilho</li><li>Biscoito de queijo</li><li>Sonho</li><li>Rosca de canela</li>
-            <li>Broinha da vovó</li><li>Bolinho de chuva</li><li>Ferradura</li><li>Língua de sogra</li>
-            <li>Pão de mel</li><li>Casadinho</li><li>Pão tatu</li><li>Tareco</li>
-          </ul>
-        </div>
-        <div class="market__card">
-          <h3 data-pt="Bolo em fatia">Cake by the slice</h3>
-          <ul>
-            <li><span data-pt="Bolo de cenoura">Carrot cake</span> <i data-pt="">Bolo de cenoura</i></li>
-            <li><span data-pt="Bolo de fubá">Cornmeal cake</span> <i data-pt="">Bolo de fubá</i></li>
-            <li><span data-pt="Bolo de banana">Banana cake</span> <i data-pt="">Bolo de banana</i></li>
-            <li><span data-pt="Bolo de baunilha">Vanilla cake</span> <i data-pt="">Bolo de baunilha</i></li>
-            <li><span data-pt="Milho cremoso">Creamy corn cake</span> <i data-pt="">Milho cremoso</i></li>
-          </ul>
-        </div>
-        <div class="market__card">
-          <h3 data-pt="Picolés e Cremosinn">Picolés &amp; Cremosinn</h3>
-          <p data-pt="Picolés brasileiros: manga, coco, maracujá, milho, amendoim, goiaba com cheesecake, café, Oreo e mais. Cremosinn de açaí com banana, leite condensado, graviola e outros. Pote de açaí Belizza de 16 oz.">Brazilian ice pops: mango, coconut, passion fruit, corn, peanut, guava cheesecake, coffee, Oreo and more. Cremosinn in açaí banana, condensed milk, soursop and other flavors. Belizza açaí sorbet pints.</p>
-        </div>
-        <div class="market__card market__card--wide">
-          <h3 data-pt="Mercadinho brasileiro">Brazilian market</h3>
-          <p data-pt="Requeijão cremoso, queijo minas frescal, curado e canastra, manteiga e margarina brasileiras, pão de queijo congelado (pacote com 15) e mais de 100 produtos do Brasil.">Requeijão (creamy cheese spread), queijo minas fresh, aged and canastra, Brazilian butter and margarine, frozen pão de queijo (bag of 15) and more than 100 products from Brazil.</p>
-        </div>
-        <div class="market__card market__card--gift">
-          <h3 data-pt="Vale-presente">Gift cards</h3>
-          <p data-pt="De $25, $50, $75 ou $100. Compre no pedido online.">$25, $50, $75 or $100. Buy them in our online ordering.</p>
-          <a class="btn btn--red btn--sm" href="https://order.padariabrasil.com/" rel="noopener" data-pt="Comprar vale-presente">Buy a gift card</a>
-        </div>
+      <div class="explore__grid">
+        <a class="door" href="menu.html">
+          <img src="img/breakfast.webp" alt="" width="1000" height="1733" loading="lazy">
+          <span class="door__body"><b data-pt="Cardápio">Menu</b><span data-pt="Salgados, pizza, hambúrguer, açaí e mais de 60 itens com preço.">Salgados, pizza, burgers, açaí and 60+ items with prices.</span></span>
+        </a>
+        <a class="door" href="cakes.html">
+          <img src="img/cake-wedding-roses.webp" alt="" width="900" height="1200" loading="lazy">
+          <span class="door__body"><b data-pt="Bolos sob encomenda">Custom cakes</b><span data-pt="Casamentos, aniversários e chás. Veja a galeria e os recheios.">Weddings, birthdays and showers. See the gallery and fillings.</span></span>
+        </a>
+        <a class="door" href="catering.html">
+          <img src="img/dessert-table.webp" alt="" width="1600" height="900" loading="lazy">
+          <span class="door__body"><b data-pt="Festas e Natal">Catering &amp; holidays</b><span data-pt="Salgados para festa, mesa de doces e a ceia de Natal.">Party trays, dessert tables and the Christmas table.</span></span>
+        </a>
+        <a class="door" href="about.html">
+          <img src="img/coffee-banana-cake.webp" alt="" width="1100" height="1467" loading="lazy">
+          <span class="door__body"><b data-pt="Nossa história">Our story</b><span data-pt="Uma receita de família que virou endereço em 1997.">A family recipe that became an address in 1997.</span></span>
+        </a>
       </div>
     </section>
 
-    <!-- CAKES -->
-    <section class="cakes" id="cakes" aria-labelledby="cakes-title">
-      <header class="head">
-        <p class="eyebrow" data-pt="Bolos sob encomenda">Custom cakes</p>
-        <h2 id="cakes-title" data-pt="Um bolo para cada momento">A cake for every moment</h2>
-        <p data-pt="Casamentos, aniversários, chás de bebê e festas. Todos os bolos abaixo foram feitos na nossa cozinha.">Weddings, birthdays, baby showers and parties. Every cake below was made in our kitchen.</p>
-      </header>
-      <div class="chips" role="group" aria-label="Filter cakes" data-cake-filters></div>
-      <div class="cakes__grid" data-cakes></div>
-
-      <div class="order">
-        <div class="order__steps">
-          <h3 data-pt="Como encomendar">How to order</h3>
-          <ol>
-            <li><b data-pt="Escolha o estilo">Pick a style</b><span data-pt="Use um bolo daqui ou mande uma foto de referência.">Choose one from the gallery or send a reference photo.</span></li>
-            <li><b data-pt="Escolha o recheio">Choose a filling</b><span data-pt="Veja os recheios ao lado.">See the fillings on the right.</span></li>
-            <li><b data-pt="Envie o pedido">Send your request</b><span data-pt="Pelo formulário ou por telefone. Pergunte o prazo ao encomendar.">Use the form or call us. Ask about lead time when you order.</span></li>
-          </ol>
-          <p class="order__ready" data-pt="Tenha em mãos: data, número de convidados, recheio, tema ou foto e o texto do bolo.">Have ready: date, number of guests, filling, theme or photo, and any writing on the cake.</p>
-          <div class="order__cta">
-            <a class="btn btn--red" href="https://docs.google.com/forms/d/e/1FAIpQLSfq3gi6jGiwE9k_DH7YGt0OfJ1w1us5cjoGzkxJ5t_zVJKWUQ/viewform" rel="noopener" data-pt="Preencher o pedido do bolo">Fill in the cake request form</a>
-            <a class="btn btn--line" href="tel:+15088728698">(508) 872-8698</a>
-          </div>
-        </div>
-        <aside class="fillings" aria-labelledby="fillings-title">
-          <h3 id="fillings-title" data-pt="Recheios">Fillings</h3>
-          <ul data-fillings></ul>
-          <p data-pt="e outros. Pergunte!">and more. Just ask.</p>
-        </aside>
-      </div>
-    </section>
-
-    <!-- CATERING -->
-    <section class="catering" id="catering" aria-labelledby="catering-title">
-      <div class="catering__copy">
-        <p class="eyebrow" data-pt="Festas e eventos">Catering &amp; events</p>
-        <h2 id="catering-title" data-pt="Da festa do escritório à festa em casa">From office parties to celebrations at home</h2>
-        <p data-pt="Salgados, pizzas, mesas de doces e bolos para grupos. Agende a retirada online ou ligue para montar o pedido.">Salgados, pizzas, dessert tables and cakes for groups. Schedule a pickup online, or call us to plan your order.</p>
-        <div class="order__cta">
-          <a class="btn btn--butter" href="https://catering.plento.io/restaurant/padaria-brasil" rel="noopener" data-pt="Agendar pedido de festa">Schedule a catering order</a>
-          <a class="btn btn--paper" href="tel:+15088728698" data-pt="Ligar">Call us</a>
-        </div>
-      </div>
-      <div class="catering__photos">
-        <img src="img/dessert-table.webp" alt="A long dessert table with Brazilian sweets, pies and trifles at an event" width="1600" height="900" loading="lazy">
-        <img src="img/torta-salgada.webp" alt="Torta salgada, a Brazilian savory layered cake topped with shoestring potatoes" width="912" height="684" loading="lazy">
-        <img src="img/dessert-bowls.webp" alt="Bowls of Brazilian desserts: lime mousse, chocolate and coconut trifle" width="1100" height="1467" loading="lazy">
-      </div>
-    </section>
-
-    <!-- STORY -->
-    <section class="story" id="story" aria-labelledby="story-title">
-      <figure class="story__photo">
-        <img src="img/coffee-banana-cake.webp" alt="A cappuccino next to a slice of banana cake with doce de leite" width="1100" height="1467" loading="lazy">
-      </figure>
-      <div class="story__copy">
-        <p class="eyebrow" data-pt="Nossa história">Our story</p>
-        <h2 id="story-title"><span class="year">1997</span> <span data-pt="Uma receita de família que virou endereço.">A family recipe that became an address.</span></h2>
-        <p data-pt="No fim dos anos 1990, a comunidade brasileira crescia na MetroWest. Os irmãos Elias e Tania Fernandes, imigrantes, queriam dividir a cultura deles e retribuir à comunidade.">In the late 1990s the Brazilian community in the MetroWest was growing. Siblings Elias and Tania Fernandes, immigrants themselves, wanted to share their culture and give back.</p>
-        <p data-pt="Partiram dos pães e doces caseiros da mãe, Fumia Fernandes, e em 1997 abriram a Padaria Brasil, a primeira padaria brasileira tradicional da região.">They started from their mother Fumia Fernandes’s homemade breads and pastries, and in 1997 opened Padaria Brasil, the first traditional Brazilian bakery in the area.</p>
-        <p data-pt="Hoje são pães, salgados, pizza, hambúrguer, vitaminas de frutas tropicais e café importado do Brasil, todos os dias desde as 5 da manhã.">Today it is breads, savory snacks, pizza, burgers, tropical fruit smoothies and coffee imported from Brazil, every day from 5 AM.</p>
-      </div>
-    </section>
-
-    <!-- VISIT -->
-    <section class="visit" id="visit" aria-labelledby="visit-title">
-      <div class="visit__info">
-        <p class="eyebrow" data-pt="Visite">Visit</p>
-        <h2 id="visit-title">165 Concord Street</h2>
-        <p class="visit__city">Framingham, MA 01702</p>
-        <div class="visit__rows">
-          <a href="tel:+15088728698"><span data-pt="Telefone">Phone</span>(508) 872-8698</a>
-          <a href="https://www.google.com/maps/search/?api=1&amp;query=165+Concord+Street+Framingham+MA+01702" rel="noopener"><span data-pt="Como chegar">Directions</span><span data-pt="Abrir no Google Maps">Open in Google Maps</span></a>
-          <a href="https://order.padariabrasil.com/" rel="noopener"><span data-pt="Pedido online">Order online</span><span data-pt="Retirada ou entrega">Pickup or delivery</span></a>
-        </div>
-        <p class="visit__note" data-pt="Estacionamento na frente e atrás da padaria.">Parking in front of and behind the bakery.</p>
-      </div>
-      <div class="hours">
-        <h3 data-pt="Horário">Hours</h3>
-        <table data-hours><caption class="visually-hidden">Opening hours</caption><tbody></tbody></table>
-        <p class="hours__status" data-hours-status></p>
-      </div>
-      <div class="visit__map">
-        <iframe title="Map to Padaria Brasil, 165 Concord Street, Framingham" src="https://www.google.com/maps?q=165+Concord+Street,+Framingham,+MA+01702&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
+    <!-- VISIT STRIP -->
+    <section class="visitstrip" aria-label="Visit">
+      <div><b>165 Concord Street</b><span>Framingham, MA 01702</span></div>
+      <div><b data-pt="Todo dia, desde as 5h">Every day from 5 AM</b><span data-pt="Até 22h (seg a qui) e 23h (sex a dom)">Until 10 PM Mon–Thu, 11 PM Fri–Sun</span></div>
+      <div><b>(508) 872-8698</b><span data-pt="Estacionamento na frente e atrás">Parking in front and behind</span></div>
+      <a class="btn btn--ink" href="visit.html" data-pt="Como chegar e horários">Directions &amp; hours</a>
     </section>
   </main>
 
@@ -309,15 +159,9 @@
 
   <nav class="quickbar" aria-label="Quick actions">
     <a href="tel:+15088728698" data-pt="Ligar">Call</a>
-    <a href="#menu" data-pt="Cardápio">Menu</a>
+    <a href="menu.html" data-pt="Cardápio">Menu</a>
     <a href="https://order.padariabrasil.com/" rel="noopener" data-pt="Pedir">Order</a>
   </nav>
-
-  <dialog class="lightbox" data-lightbox aria-label="Cake photo">
-    <button type="button" class="lightbox__close" data-close aria-label="Close">×</button>
-    <img alt="" data-lightbox-img>
-    <p data-lightbox-caption></p>
-  </dialog>
 
   <script src="script.js" defer></script>
 </body>

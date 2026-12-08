@@ -1,4 +1,5 @@
 /* Padaria Brasil concept: bilingual menu, cake gallery, hours and language toggle.
+   One script for every page: each block runs only if its elements exist on the current page.
    Plain JavaScript, no build step. Menu prices come from the bakery's online ordering on Slice (Dec 2026). */
 (() => {
   'use strict';
@@ -175,6 +176,7 @@
   /* ---------- Classics ---------- */
   function renderClassics() {
     const box = $('[data-classics]');
+    if (!box) return;
     box.replaceChildren();
     CLASSICS.forEach((c) => {
       const card = el('article', { class: `classic${c.img ? '' : ' classic--noimg'}` });
@@ -196,6 +198,7 @@
   let activeCat = 'breakfast';
 
   function renderTabs() {
+    if (!tabs) return;
     tabs.replaceChildren();
     MENU.forEach((cat) => {
       const b = el('button', { type: 'button', role: 'tab', 'aria-selected': String(cat.id === activeCat), 'data-cat': cat.id }, t(cat.label));
@@ -214,6 +217,7 @@
   }
 
   function renderMenu() {
+    if (!list) return;
     const q = search.value.trim().toLowerCase();
     const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
     const nq = norm(q);
@@ -236,15 +240,17 @@
     tabs.classList.toggle('is-muted', Boolean(q));
   }
 
-  tabs.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-cat]');
-    if (!b) return;
-    activeCat = b.dataset.cat;
-    search.value = '';
-    tabs.querySelectorAll('[data-cat]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
-    renderMenu();
-  });
-  search.addEventListener('input', renderMenu);
+  if (tabs && list && search) {
+    tabs.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-cat]');
+      if (!b) return;
+      activeCat = b.dataset.cat;
+      search.value = '';
+      tabs.querySelectorAll('[data-cat]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+      renderMenu();
+    });
+    search.addEventListener('input', renderMenu);
+  }
 
   /* ---------- Cakes ---------- */
   const filters = $('[data-cake-filters]');
@@ -252,12 +258,14 @@
   let activeFilter = 'all';
 
   function renderFilters() {
+    if (!filters) return;
     filters.replaceChildren();
     CAKE_FILTERS.forEach((f) => {
       filters.append(el('button', { type: 'button', 'aria-pressed': String(f.id === activeFilter), 'data-filter': f.id }, t(f)));
     });
   }
   function renderCakes() {
+    if (!grid) return;
     grid.replaceChildren();
     const visible = CAKES.filter(([, cat]) => activeFilter === 'all' || cat === activeFilter);
     // Fewer columns when a filter returns few cakes, so the gallery stays centered.
@@ -271,30 +279,35 @@
       grid.append(b);
     });
   }
-  filters.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-filter]');
-    if (!b) return;
-    activeFilter = b.dataset.filter;
-    filters.querySelectorAll('[data-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    renderCakes();
-  });
+  if (filters && grid) {
+    filters.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-filter]');
+      if (!b) return;
+      activeFilter = b.dataset.filter;
+      filters.querySelectorAll('[data-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      renderCakes();
+    });
+  }
 
   const lightbox = $('[data-lightbox]');
   const lbImg = $('[data-lightbox-img]');
   const lbCap = $('[data-lightbox-caption]');
-  grid.addEventListener('click', (e) => {
-    const b = e.target.closest('.cake');
-    if (!b || typeof lightbox.showModal !== 'function') return;
-    lbImg.src = b.dataset.full;
-    lbImg.alt = b.dataset.alt;
-    lbCap.textContent = b.dataset.alt;
-    lightbox.showModal();
-  });
-  $('[data-close]').addEventListener('click', () => lightbox.close());
-  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.close(); });
+  if (grid && lightbox) {
+    grid.addEventListener('click', (e) => {
+      const b = e.target.closest('.cake');
+      if (!b || typeof lightbox.showModal !== 'function') return;
+      lbImg.src = b.dataset.full;
+      lbImg.alt = b.dataset.alt;
+      lbCap.textContent = b.dataset.alt;
+      lightbox.showModal();
+    });
+    $('[data-close]').addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.close(); });
+  }
 
   function renderFillings() {
     const ul = $('[data-fillings]');
+    if (!ul) return;
     ul.replaceChildren();
     FILLINGS.forEach((f) => {
       const li = el('li');
@@ -316,20 +329,25 @@
   function renderHours() {
     const { day, mins } = nowInFramingham();
     const tbody = $('[data-hours] tbody');
-    tbody.replaceChildren();
-    [1, 2, 3, 4, 5, 6, 0].forEach((i) => {
-      const h = HOURS[i];
-      const tr = el('tr', { class: i === day ? 'is-today' : null });
-      tr.append(el('th', { scope: 'row' }, t(h)), el('td', {}, `${fmt(h.open)} – ${fmt(h.close)}`));
-      tbody.append(tr);
-    });
+    if (tbody) {
+      tbody.replaceChildren();
+      [1, 2, 3, 4, 5, 6, 0].forEach((i) => {
+        const h = HOURS[i];
+        const tr = el('tr', { class: i === day ? 'is-today' : null });
+        tr.append(el('th', { scope: 'row' }, t(h)), el('td', {}, `${fmt(h.open)} – ${fmt(h.close)}`));
+        tbody.append(tr);
+      });
+    }
     const today = HOURS[day];
     const open = mins >= today.open * 60 && mins < today.close * 60;
     const msg = open
       ? (lang === 'pt' ? `Aberto agora · até ${fmt(today.close)}` : `Open now · until ${fmt(today.close)}`)
       : (lang === 'pt' ? `Fechado agora · abre às ${fmt(5)}` : `Closed now · opens at ${fmt(5)}`);
-    $('[data-hours-status]').textContent = msg;
-    $('[data-hours-status]').classList.toggle('is-open', open);
+    const status = $('[data-hours-status]');
+    if (status) {
+      status.textContent = msg;
+      status.classList.toggle('is-open', open);
+    }
     $('[data-status-text]').textContent = open
       ? (lang === 'pt' ? `Aberto agora até ${fmt(today.close)} · pão quentinho desde as 5h` : `Open now until ${fmt(today.close)} · fresh bread from 5 AM`)
       : (lang === 'pt' ? 'Fechado agora · abrimos às 5h' : 'Closed now · we open at 5 AM');
@@ -344,8 +362,10 @@
       if (!('en' in node.dataset)) node.dataset.en = node.textContent;
       node.textContent = lang === 'pt' ? node.dataset.pt : node.dataset.en;
     });
-    if (!search.dataset.placeholderEn) search.dataset.placeholderEn = search.placeholder;
-    search.placeholder = lang === 'pt' ? search.dataset.placeholderPt : search.dataset.placeholderEn;
+    if (search) {
+      if (!search.dataset.placeholderEn) search.dataset.placeholderEn = search.placeholder;
+      search.placeholder = lang === 'pt' ? search.dataset.placeholderPt : search.dataset.placeholderEn;
+    }
     document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
     try { localStorage.setItem('pb-lang', lang); } catch (_) { /* private mode */ }
     renderClassics(); renderTabs(); renderMenu(); renderFilters(); renderCakes(); renderFillings(); renderHours();
