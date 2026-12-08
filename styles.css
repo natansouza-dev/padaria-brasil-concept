@@ -326,7 +326,7 @@ p { margin: 0 0 1rem; }
 .door__body span { color: var(--muted); font-size: .95rem; }
 
 /* Home: visit strip */
-.visitstrip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 1rem 2rem; align-items: center; padding: 2rem var(--pad-x); background: var(--paper-2); border-top: 1px solid var(--line); }
+.visitstrip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 1rem 2rem; align-items: center; padding: 2rem var(--pad-x) 4.2rem; background: var(--paper-2); border-top: 1px solid var(--line); }
 .visitstrip div { display: flex; flex-direction: column; }
 .visitstrip b { color: var(--ink); }
 .visitstrip span { color: var(--muted); font-size: .92rem; }
@@ -351,14 +351,14 @@ p { margin: 0 0 1rem; }
 
 
 /* ---------- Footer ---------- */
-.ft { position: relative; margin-top: 3.5rem; padding: 4.2rem var(--pad-x) 0; color: rgba(247, 244, 232, .82);
+.ft { position: relative; margin-top: 0; padding: 4.6rem var(--pad-x) 0; color: rgba(247, 244, 232, .82);
   background:
     radial-gradient(1200px 400px at 50% 0, rgba(247, 169, 25, .10), transparent 70%),
     linear-gradient(180deg, #145c2b 0%, #0e4220 100%);
   border-top: 4px solid var(--butter); }
 .ft::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .06; background: var(--butter); -webkit-mask: var(--wheat) 0 0 / 34px 68px repeat; mask: var(--wheat) 0 0 / 34px 68px repeat; }
 .ft > * { position: relative; }
-.ft__crest { position: absolute; top: 0; left: 50%; transform: translate(-50%, -58%); display: flex; align-items: flex-end; gap: .6rem; }
+.ft__crest { position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); z-index: 2; display: flex; align-items: flex-end; gap: .6rem; }
 .ft__crest img { width: 104px; height: auto; filter: drop-shadow(0 10px 20px rgba(0, 0, 0, .35)); }
 .ft__crest .wheat { width: 22px; height: 44px; margin-bottom: .6rem; }
 .ft__grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 2.5rem; padding: 1.5rem 0 3rem; }
