@@ -234,7 +234,44 @@ p { margin: 0 0 1rem; }
 .quickbar { display: none; }
 
 /* Responsive */
+
+/* Christmas & New Year (seasonal band) */
+.season { padding: var(--section-y) var(--pad-x); background: var(--leaf); color: var(--paper); }
+.season > * { max-width: 1200px; margin-left: auto; margin-right: auto; }
+.season__head { text-align: center; max-width: 760px; margin-bottom: 2.4rem; }
+.season__head h2 { color: var(--paper); text-wrap: balance; }
+.season__head .eyebrow { color: var(--butter); }
+.season__head p:last-child { color: rgba(246, 240, 228, .85); margin: .9rem 0 0; }
+.season__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+.season__card { background: rgba(246, 240, 228, .08); border: 1px solid rgba(246, 240, 228, .2); border-radius: var(--radius); padding: 1.5rem 1.6rem; }
+.season__card h3 { color: var(--butter); margin-bottom: .9rem; }
+.season__card ul, .market__card ul { list-style: none; margin: 0; padding: 0; }
+.season__card li { padding: .55rem 0; border-top: 1px dashed rgba(246, 240, 228, .25); }
+.season__card li:first-child { border-top: 0; padding-top: 0; }
+.season__card i, .market__card i { display: block; font-size: .85rem; opacity: .75; }
+.season__card i:empty, .market__card i:empty { display: none; }
+.season__cta { justify-content: center; margin-top: 2rem; }
+
+/* Bakery case & market */
+.market { padding: var(--section-y) var(--pad-x); background: var(--paper-2); }
+.market > * { max-width: 1200px; margin-left: auto; margin-right: auto; }
+.market > .head { max-width: 44rem; }
+.market__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+.market__card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem 1.6rem; }
+.market__card h3 { margin-bottom: .8rem; }
+.market__card p { color: var(--muted); margin: 0; }
+.market__card:first-child ul { columns: 2; column-gap: 1.2rem; }
+.market__card li { padding: .3rem 0; break-inside: avoid; }
+.market__card--wide { grid-column: span 2; }
+.market__card--gift { background: var(--ink); border-color: var(--ink); }
+.market__card--gift h3 { color: var(--butter); }
+.market__card--gift p { color: rgba(246, 240, 228, .85); margin-bottom: 1.1rem; }
+
 @media (max-width: 1000px) {
+  .season__cols, .market__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .market__card--wide { grid-column: auto; }
+  .season__cols > :last-child { grid-column: 1 / -1; }
+  .market__card--gift { grid-column: 1 / -1; }
   .nav__links { display: none; }
   .hero { grid-template-columns: 1fr; }
   .hero__photo { order: -1; }
@@ -248,6 +285,8 @@ p { margin: 0 0 1rem; }
   .order { grid-template-columns: 1fr; }
 }
 @media (max-width: 700px) {
+  .season__cols, .market__grid { grid-template-columns: 1fr; }
+  .season__cols > :last-child { grid-column: auto; }
   body { padding-bottom: 64px; }
   .strip { font-size: .78rem; }
   .brand__name { font-size: 1.4rem; }
