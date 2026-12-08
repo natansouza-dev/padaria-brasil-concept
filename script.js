@@ -431,10 +431,28 @@
       status.textContent = msg;
       status.classList.toggle('is-open', open);
     }
-    $('[data-status-text]').textContent = open
-      ? (lang === 'pt' ? `Aberto agora até ${fmt(today.close)} · pão quentinho desde as 5h` : `Open now until ${fmt(today.close)} · fresh bread from 5 AM`)
-      : (lang === 'pt' ? 'Fechado agora · abrimos às 5h' : 'Closed now · we open at 5 AM');
+    // The tail after the dot is hidden on small phones so the strip stays on one line.
+    const [head, tail] = open
+      ? (lang === 'pt' ? [`Aberto agora até ${fmt(today.close)}`, 'pão quentinho desde as 5h'] : [`Open now until ${fmt(today.close)}`, 'fresh bread from 5 AM'])
+      : (lang === 'pt' ? ['Fechado agora', 'abrimos às 5h'] : ['Closed now', 'we open at 5 AM']);
+    const statusText = $('[data-status-text]');
+    statusText.replaceChildren(document.createTextNode(head), el('span', { class: 'strip__tail' }, ` · ${tail}`));
     $('[data-status]').classList.toggle('is-open', open);
+  }
+
+  /* ---------- Mobile menu ---------- */
+  const navToggle = $('[data-nav-toggle]');
+  const nav = $('.nav');
+  function setNav(openNav) {
+    nav.classList.toggle('is-open', openNav);
+    navToggle.setAttribute('aria-expanded', String(openNav));
+    document.documentElement.classList.toggle('nav-locked', openNav);
+  }
+  if (navToggle && nav) {
+    navToggle.addEventListener('click', () => setNav(!nav.classList.contains('is-open')));
+    nav.addEventListener('click', (e) => { if (e.target.closest('.nav__links a')) setNav(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { setNav(false); navToggle.focus(); } });
+    window.matchMedia('(min-width: 1001px)').addEventListener('change', (m) => { if (m.matches) setNav(false); });
   }
 
   /* ---------- Language ---------- */
